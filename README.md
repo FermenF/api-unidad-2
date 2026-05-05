@@ -76,6 +76,15 @@ Base URL: `http://localhost:3000/api`
 
 Swagger UI is available at `http://localhost:3000/api/docs`.
 
+## Postman
+
+A ready-to-import collection lives in `postman/`:
+
+- `postman/api-unidad-2.postman_collection.json`
+- `postman/local.postman_environment.json`
+
+Import both files in Postman, select the `api-unidad-2 - Local` environment and run the requests under the `Products` folder.
+
 ## Product schema
 
 | Column        | Type           | Notes                  |
