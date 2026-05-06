@@ -23,7 +23,7 @@ export const validate =
           path: issue.path.join('.'),
           message: issue.message,
         }));
-        next(new ValidationError('Validation failed', details));
+        next(new ValidationError('La validación de los datos falló', details));
         return;
       }
       next(error);

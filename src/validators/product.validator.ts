@@ -3,31 +3,47 @@ import { z } from 'zod';
 export const createProductSchema = z.object({
   body: z.object({
     name: z
-      .string({ required_error: 'name is required' })
+      .string({ required_error: 'El nombre es obligatorio' })
       .trim()
-      .min(1, 'name cannot be empty')
-      .max(150, 'name must be at most 150 characters'),
+      .min(1, 'El nombre no puede estar vacío')
+      .max(150, 'El nombre debe tener máximo 150 caracteres'),
     description: z
       .string()
       .trim()
-      .max(2000, 'description must be at most 2000 characters')
+      .max(2000, 'La descripción debe tener máximo 2000 caracteres')
       .nullable()
       .optional(),
     price: z
-      .number({ required_error: 'price is required', invalid_type_error: 'price must be a number' })
-      .nonnegative('price must be greater than or equal to 0'),
+      .number({
+        required_error: 'El precio es obligatorio',
+        invalid_type_error: 'El precio debe ser un número',
+      })
+      .nonnegative('El precio debe ser mayor o igual a 0'),
   }),
 });
 
 export const updateProductSchema = z.object({
   body: z
     .object({
-      name: z.string().trim().min(1).max(150).optional(),
-      description: z.string().trim().max(2000).nullable().optional(),
-      price: z.number().nonnegative().optional(),
+      name: z
+        .string()
+        .trim()
+        .min(1, 'El nombre no puede estar vacío')
+        .max(150, 'El nombre debe tener máximo 150 caracteres')
+        .optional(),
+      description: z
+        .string()
+        .trim()
+        .max(2000, 'La descripción debe tener máximo 2000 caracteres')
+        .nullable()
+        .optional(),
+      price: z
+        .number({ invalid_type_error: 'El precio debe ser un número' })
+        .nonnegative('El precio debe ser mayor o igual a 0')
+        .optional(),
     })
     .refine((data) => Object.keys(data).length > 0, {
-      message: 'At least one field must be provided for update',
+      message: 'Debe enviar al menos un campo para actualizar',
     }),
 });
 
@@ -35,7 +51,7 @@ export const productIdSchema = z.object({
   params: z.object({
     id: z
       .string()
-      .regex(/^\d+$/, 'id must be a positive integer')
+      .regex(/^\d+$/, 'El id debe ser un entero positivo')
       .transform((value) => Number(value)),
   }),
 });

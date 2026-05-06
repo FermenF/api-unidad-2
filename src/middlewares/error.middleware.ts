@@ -5,7 +5,7 @@ import { HttpStatus } from '../utils/http-status';
 import { logger } from '../utils/logger';
 
 export const notFoundHandler = (req: Request, res: Response): void => {
-  sendError(res, `Route ${req.method} ${req.originalUrl} not found`, HttpStatus.NOT_FOUND);
+  sendError(res, `Ruta ${req.method} ${req.originalUrl} no encontrada`, HttpStatus.NOT_FOUND);
 };
 
 export const errorHandler = (
@@ -23,5 +23,5 @@ export const errorHandler = (
   }
 
   logger.error('Unhandled error', { message: err.message, stack: err.stack });
-  sendError(res, 'Internal server error', HttpStatus.INTERNAL_SERVER_ERROR);
+  sendError(res, 'Error interno del servidor', HttpStatus.INTERNAL_SERVER_ERROR);
 };

@@ -28,6 +28,11 @@ src/
   validators/    Zod schemas
   app.ts         Express application factory
   index.ts       Entry point (bootstrap server)
+database/
+  config.js      Sequelize CLI configuration
+  migrations/    Versioned schema migrations
+  seeders/       Optional seed data
+postman/         Importable Postman collection and environment
 ```
 
 ## Requirements
@@ -51,15 +56,33 @@ src/
    ```bash
    psql -U postgres -c "CREATE DATABASE api_unidad_2;"
    ```
-4. Run in development mode:
+4. Run migrations to create the schema:
+   ```bash
+   npm run db:migrate
+   ```
+5. Run in development mode:
    ```bash
    npm run dev
    ```
-5. Build and run in production mode:
+6. Build and run in production mode:
    ```bash
    npm run build
    npm start
    ```
+
+## Migrations
+
+The project uses `sequelize-cli` to manage versioned schema changes. Available scripts:
+
+| Script                       | Description                          |
+| ---------------------------- | ------------------------------------ |
+| `npm run db:migrate`         | Apply all pending migrations         |
+| `npm run db:migrate:status`  | Show applied / pending migrations    |
+| `npm run db:migrate:undo`    | Roll back the last migration         |
+| `npm run db:migrate:undo:all`| Roll back every applied migration    |
+| `npm run db:migration:create -- <name>` | Generate a new migration file |
+
+Migration files live in `database/migrations/`. The CLI reads connection settings from `database/config.js`, which loads variables from `.env`.
 
 ## Endpoints
 

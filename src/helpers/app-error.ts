@@ -21,7 +21,7 @@ export class AppError extends Error {
 
 export class NotFoundError extends AppError {
   constructor(resource: string, id: string | number) {
-    super(`${resource} with id ${id} was not found`, HttpStatus.NOT_FOUND);
+    super(`No se encontró el recurso ${resource} con id ${id}`, HttpStatus.NOT_FOUND);
   }
 }
 

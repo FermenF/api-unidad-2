@@ -27,7 +27,5 @@ export const sequelize = new Sequelize({
 
 export const connectDatabase = async (): Promise<void> => {
   await sequelize.authenticate();
-  logger.info('Database connection established');
-  await sequelize.sync({ alter: env.nodeEnv === 'development' });
-  logger.info('Database models synchronized');
+  logger.info('Conexión a la base de datos establecida');
 };

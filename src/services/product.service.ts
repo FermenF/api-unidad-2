@@ -13,7 +13,7 @@ export class ProductService {
   public async getProductById(id: number): Promise<Product> {
     const product = await this.repository.findById(id);
     if (!product) {
-      throw new NotFoundError('Product', id);
+      throw new NotFoundError('Producto', id);
     }
     return product;
   }
@@ -29,7 +29,7 @@ export class ProductService {
   public async updateProduct(id: number, input: UpdateProductInput): Promise<Product> {
     const product = await this.repository.update(id, input);
     if (!product) {
-      throw new NotFoundError('Product', id);
+      throw new NotFoundError('Producto', id);
     }
     return product;
   }
@@ -37,7 +37,7 @@ export class ProductService {
   public async deleteProduct(id: number): Promise<void> {
     const deleted = await this.repository.delete(id);
     if (!deleted) {
-      throw new NotFoundError('Product', id);
+      throw new NotFoundError('Producto', id);
     }
   }
 }

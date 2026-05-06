@@ -22,7 +22,7 @@ app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.get('/', (_req: Request, res: Response) => {
   res.json({
     success: true,
-    message: 'API Unidad 2 is running',
+    message: 'API Unidad 2 en ejecución',
     data: {
       docs: '/api/docs',
       health: `${env.apiPrefix}/health`,

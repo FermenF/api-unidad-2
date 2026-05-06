@@ -9,3 +9,21 @@ npm-debug.log*
 .vscode/
 coverage/
 *.tsbuildinfo
+
+# IA / asistentes
+.claude/
+.claude-*/
+.cursor/
+.cursorrules
+.cursorignore
+.aider*
+.continue/
+.windsurf/
+.codeium/
+.github/copilot-*
+CLAUDE.md
+AGENTS.md
+.ai/
+.openai/
+*.ai.md
+.chatgpt/

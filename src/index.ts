@@ -7,12 +7,12 @@ const bootstrap = async (): Promise<void> => {
   try {
     await connectDatabase();
     const server = app.listen(env.port, () => {
-      logger.info(`Server running at http://localhost:${env.port}`);
-      logger.info(`Swagger docs at http://localhost:${env.port}/api/docs`);
+      logger.info(`Servidor iniciado en http://localhost:${env.port}`);
+      logger.info(`Documentación Swagger en http://localhost:${env.port}/api/docs`);
     });
 
     const shutdown = async (signal: string): Promise<void> => {
-      logger.warn(`Received ${signal}, shutting down gracefully`);
+      logger.warn(`Señal ${signal} recibida, cerrando servidor`);
       server.close(async () => {
         await sequelize.close();
         process.exit(0);
@@ -22,7 +22,7 @@ const bootstrap = async (): Promise<void> => {
     process.on('SIGINT', () => void shutdown('SIGINT'));
     process.on('SIGTERM', () => void shutdown('SIGTERM'));
   } catch (error) {
-    logger.error('Failed to start application', { error: (error as Error).message });
+    logger.error('Error al iniciar la aplicación', { error: (error as Error).message });
     process.exit(1);
   }
 };

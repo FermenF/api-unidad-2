@@ -21,11 +21,11 @@ const router = Router();
  *           example: 1
  *         name:
  *           type: string
- *           example: "Wireless Mouse"
+ *           example: "Mouse inalámbrico"
  *         description:
  *           type: string
  *           nullable: true
- *           example: "Ergonomic 2.4 GHz wireless mouse"
+ *           example: "Mouse ergonómico inalámbrico de 2.4 GHz"
  *         price:
  *           type: number
  *           example: 49.90
@@ -43,11 +43,11 @@ const router = Router();
  *       properties:
  *         name:
  *           type: string
- *           example: "Wireless Mouse"
+ *           example: "Mouse inalámbrico"
  *         description:
  *           type: string
  *           nullable: true
- *           example: "Ergonomic 2.4 GHz wireless mouse"
+ *           example: "Mouse ergonómico inalámbrico de 2.4 GHz"
  *         price:
  *           type: number
  *           example: 49.90
@@ -68,11 +68,11 @@ const router = Router();
  * /api/products:
  *   get:
  *     tags:
- *       - Products
- *     summary: List all products
+ *       - Productos
+ *     summary: Listar todos los productos
  *     responses:
  *       200:
- *         description: List of products
+ *         description: Lista de productos obtenida correctamente
  *         content:
  *           application/json:
  *             schema:
@@ -85,8 +85,8 @@ router.get('/', productController.list);
  * /api/products/{id}:
  *   get:
  *     tags:
- *       - Products
- *     summary: Get a product by id
+ *       - Productos
+ *     summary: Consultar un producto por su identificador
  *     parameters:
  *       - in: path
  *         name: id
@@ -95,9 +95,9 @@ router.get('/', productController.list);
  *           type: integer
  *     responses:
  *       200:
- *         description: Product found
+ *         description: Producto encontrado
  *       404:
- *         description: Product not found
+ *         description: El producto no existe
  */
 router.get('/:id', validate(productIdSchema), productController.getById);
 
@@ -106,8 +106,8 @@ router.get('/:id', validate(productIdSchema), productController.getById);
  * /api/products:
  *   post:
  *     tags:
- *       - Products
- *     summary: Create a new product
+ *       - Productos
+ *     summary: Crear un nuevo producto
  *     requestBody:
  *       required: true
  *       content:
@@ -116,9 +116,9 @@ router.get('/:id', validate(productIdSchema), productController.getById);
  *             $ref: '#/components/schemas/ProductInput'
  *     responses:
  *       201:
- *         description: Product created
+ *         description: Producto creado correctamente
  *       422:
- *         description: Validation error
+ *         description: Datos de entrada inválidos
  */
 router.post('/', validate(createProductSchema), productController.create);
 
@@ -127,8 +127,8 @@ router.post('/', validate(createProductSchema), productController.create);
  * /api/products/{id}:
  *   put:
  *     tags:
- *       - Products
- *     summary: Update an existing product
+ *       - Productos
+ *     summary: Actualizar un producto existente
  *     parameters:
  *       - in: path
  *         name: id
@@ -143,11 +143,11 @@ router.post('/', validate(createProductSchema), productController.create);
  *             $ref: '#/components/schemas/ProductInput'
  *     responses:
  *       200:
- *         description: Product updated
+ *         description: Producto actualizado correctamente
  *       404:
- *         description: Product not found
+ *         description: El producto no existe
  *       422:
- *         description: Validation error
+ *         description: Datos de entrada inválidos
  */
 router.put('/:id', validate(productIdSchema), validate(updateProductSchema), productController.update);
 
@@ -156,8 +156,8 @@ router.put('/:id', validate(productIdSchema), validate(updateProductSchema), pro
  * /api/products/{id}:
  *   delete:
  *     tags:
- *       - Products
- *     summary: Delete a product (soft delete)
+ *       - Productos
+ *     summary: Eliminar un producto (borrado lógico)
  *     parameters:
  *       - in: path
  *         name: id
@@ -166,9 +166,9 @@ router.put('/:id', validate(productIdSchema), validate(updateProductSchema), pro
  *           type: integer
  *     responses:
  *       200:
- *         description: Product deleted
+ *         description: Producto eliminado correctamente
  *       404:
- *         description: Product not found
+ *         description: El producto no existe
  */
 router.delete('/:id', validate(productIdSchema), productController.remove);
 

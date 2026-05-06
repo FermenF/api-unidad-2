@@ -11,7 +11,7 @@ export interface ApiResponse<T> {
 export const sendSuccess = <T>(
   res: Response,
   data: T,
-  message = 'Operation successful',
+  message = 'Operación exitosa',
   statusCode: HttpStatusCode = HttpStatus.OK,
 ): Response<ApiResponse<T>> => {
   return res.status(statusCode).json({

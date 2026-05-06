@@ -8,30 +8,30 @@ export class ProductController {
 
   public list = async (_req: Request, res: Response): Promise<void> => {
     const products = await this.service.listProducts();
-    sendSuccess(res, products, 'Products retrieved successfully');
+    sendSuccess(res, products, 'Lista de productos obtenida correctamente');
   };
 
   public getById = async (req: Request, res: Response): Promise<void> => {
     const id = Number(req.params.id);
     const product = await this.service.getProductById(id);
-    sendSuccess(res, product, 'Product retrieved successfully');
+    sendSuccess(res, product, 'Producto obtenido correctamente');
   };
 
   public create = async (req: Request, res: Response): Promise<void> => {
     const product = await this.service.createProduct(req.body);
-    sendSuccess(res, product, 'Product created successfully', HttpStatus.CREATED);
+    sendSuccess(res, product, 'Producto creado correctamente', HttpStatus.CREATED);
   };
 
   public update = async (req: Request, res: Response): Promise<void> => {
     const id = Number(req.params.id);
     const product = await this.service.updateProduct(id, req.body);
-    sendSuccess(res, product, 'Product updated successfully');
+    sendSuccess(res, product, 'Producto actualizado correctamente');
   };
 
   public remove = async (req: Request, res: Response): Promise<void> => {
     const id = Number(req.params.id);
     await this.service.deleteProduct(id);
-    sendSuccess(res, null, 'Product deleted successfully');
+    sendSuccess(res, null, 'Producto eliminado correctamente');
   };
 }
 
